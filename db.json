@@ -15,6 +15,20 @@
       "email": "test@example.com",
       "password": "password123",
       "createdAt": "2026-02-05T11:00:00Z"
+    },
+    {
+      "id": "5b3a",
+      "firstName": "Jonah",
+      "lastName": "Mathews",
+      "email": "hohydyqoju@mailinator.com",
+      "password": "Pa$$w0rd!"
+    },
+    {
+      "id": "33d1",
+      "firstName": "Gannon",
+      "lastName": "Witt",
+      "email": "rugefej@mailinator.com",
+      "password": "Pa$$w0rd!"
     }
   ],
   "favoritesOffers": [

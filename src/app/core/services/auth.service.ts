@@ -3,7 +3,7 @@ import {HttpClient} from '@angular/common/http';
 import {StorageService} from './storage.service';
 import {User} from '../../shared/models/user.model';
 import {environment} from '../../../environments/environment';
-import { Observable, map } from 'rxjs';
+import { map } from 'rxjs';
 
 @Injectable({ providedIn: 'root'})
 export class AuthService {
@@ -17,10 +17,10 @@ export class AuthService {
   }
 
   login(email : string, password: string){
-    return this.http.get<User[]>(`${this.API}?${email}&${password}`)
+    return this.http.get<User[]>(`${this.API}?email=${email}&password=${password}`)
       .pipe(
         map(users => {
-          if(users.length){
+          if(!users.length){
             throw new Error("Invalid Credentials");
           }
 

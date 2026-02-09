@@ -1,1 +1,45 @@
-<p>register works!</p>
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+  <div class="card shadow-sm p-4" style="max-width: 450px; width: 100%;">
+    <h2 class="text-center mb-4">Register</h2>
+
+    <form [formGroup]="RegisterForm" (ngSubmit)="submit()">
+      @if (error) {
+        <div class="text-danger text-center mt-3">{{ error }}</div>
+      }
+
+      <div class="mb-3">
+        <label for="firstName" class="form-label">First Name</label>
+        <input id="firstName" type="text" class="form-control" formControlName="firstName" placeholder="Enter your first name">
+        @if (RegisterForm.get('firstName')?.invalid && RegisterForm.get('firstName')?.touched){
+        <div class="text-danger small">First name is required</div>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label for="lastName" class="form-label">Last Name</label>
+        <input id="lastName" type="text" class="form-control" formControlName="lastName" placeholder="Enter your last name">
+        @if (RegisterForm.get('lastName')?.invalid && RegisterForm.get('lastName')?.touched){
+        <div class="text-danger small">Last name is required</div>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input id="email" type="email" class="form-control" formControlName="email" placeholder="Enter your email">
+        @if (RegisterForm.get('email')?.invalid && RegisterForm.get('email')?.touched){
+        <div class="text-danger small">Please enter a valid email</div>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input id="password" type="password" class="form-control" formControlName="password" placeholder="Enter your password">
+        @if (RegisterForm.get('password')?.invalid && RegisterForm.get('password')?.touched){
+        <div class="text-danger small">Password must be at least 6 characters</div>
+        }
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100" [disabled]="RegisterForm.invalid">Register</button>
+    </form>
+  </div>
+</div>
