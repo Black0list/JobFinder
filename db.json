@@ -1,0 +1,50 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "firstName": "Ahmed",
+      "lastName": "Hassan",
+      "email": "ahmed@example.com",
+      "password": "password123",
+      "createdAt": "2026-02-01T08:30:00Z"
+    },
+    {
+      "id": 5,
+      "firstName": "Test",
+      "lastName": "User",
+      "email": "test@example.com",
+      "password": "password123",
+      "createdAt": "2026-02-05T11:00:00Z"
+    }
+  ],
+  "favoritesOffers": [
+    {
+      "id": 1,
+      "userId": 1,
+      "offerId": "job_001_adzuna",
+      "title": "Senior Angular Developer",
+      "company": "TechCorp Solutions",
+      "location": "Casablanca, Morocco",
+      "url": "https://example.com/jobs/001",
+      "salary": "$80,000 - $120,000",
+      "apiSource": "adzuna",
+      "description": "Looking for experienced Angular developer with 5+ years experience",
+      "dateAdded": "2026-02-08T10:30:00Z"
+    }
+  ],
+  "applications": [
+    {
+      "id": 1,
+      "userId": 1,
+      "offerId": "job_001_adzuna",
+      "apiSource": "adzuna",
+      "title": "Senior Angular Developer",
+      "company": "TechCorp Solutions",
+      "location": "Casablanca, Morocco",
+      "url": "https://example.com/jobs/001",
+      "status": "en_attente",
+      "notes": "Application submitted on 2026-02-08. Waiting for response from recruiter.",
+      "dateAdded": "2026-02-08T10:30:00Z"
+    }
+  ]
+}
