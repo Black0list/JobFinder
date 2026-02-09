@@ -32,7 +32,7 @@ export class LoginComponent {
     this.authService.login(email, password)
       .subscribe({
         next : value => {
-          this.router.navigateByUrl('/')
+          this.router.navigateByUrl('/profile')
         },
         error : err => {
           this.error = err;

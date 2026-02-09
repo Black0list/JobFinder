@@ -1,22 +1,6 @@
 {
   "users": [
     {
-      "id": 1,
-      "firstName": "Ahmed",
-      "lastName": "Hassan",
-      "email": "ahmed@example.com",
-      "password": "password123",
-      "createdAt": "2026-02-01T08:30:00Z"
-    },
-    {
-      "id": 5,
-      "firstName": "Test",
-      "lastName": "User",
-      "email": "test@example.com",
-      "password": "password123",
-      "createdAt": "2026-02-05T11:00:00Z"
-    },
-    {
       "id": "5b3a",
       "firstName": "Jonah",
       "lastName": "Mathews",
