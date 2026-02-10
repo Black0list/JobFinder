@@ -1,17 +1,52 @@
 {
   "users": [
     {
-      "id": "5b3a",
-      "firstName": "Jonah",
-      "lastName": "Mathews",
-      "email": "hohydyqoju@mailinator.com",
+      "firstName": "Sacha",
+      "lastName": "Col",
+      "email": "fefyfidyx@mailinator.co",
+      "password": "123123",
+      "id": "1871"
+    },
+    {
+      "id": "0628",
+      "firstName": "Honorato",
+      "lastName": "Strong",
+      "email": "mudamaja@mailinator.com",
       "password": "Pa$$w0rd!"
     },
     {
-      "id": "33d1",
-      "firstName": "Gannon",
-      "lastName": "Witt",
-      "email": "rugefej@mailinator.com",
+      "id": "74ee",
+      "firstName": "Cally",
+      "lastName": "Barker",
+      "email": "wire@mailinator.com",
+      "password": "Pa$$w0rd!"
+    },
+    {
+      "firstName": "Colbyss",
+      "lastName": "Brewer",
+      "email": "xavulagyp@mailinator.com",
+      "password": "123123",
+      "id": "36a8"
+    },
+    {
+      "id": "29e5",
+      "firstName": "Quail",
+      "lastName": "Mosley",
+      "email": "figonafury@mailinator.com",
+      "password": "Pa$$w0rd!"
+    },
+    {
+      "firstName": "Brians",
+      "lastName": "Marshall",
+      "email": "pohuxico@mailinator.com",
+      "password": "Pa$$w0rd!",
+      "id": "5e20"
+    },
+    {
+      "id": "f9a3",
+      "firstName": "Regan",
+      "lastName": "Neal",
+      "email": "vucyj@mailinator.com",
       "password": "Pa$$w0rd!"
     }
   ],
@@ -30,19 +65,5 @@
       "dateAdded": "2026-02-08T10:30:00Z"
     }
   ],
-  "applications": [
-    {
-      "id": 1,
-      "userId": 1,
-      "offerId": "job_001_adzuna",
-      "apiSource": "adzuna",
-      "title": "Senior Angular Developer",
-      "company": "TechCorp Solutions",
-      "location": "Casablanca, Morocco",
-      "url": "https://example.com/jobs/001",
-      "status": "en_attente",
-      "notes": "Application submitted on 2026-02-08. Waiting for response from recruiter.",
-      "dateAdded": "2026-02-08T10:30:00Z"
-    }
-  ]
+  "applications": []
 }

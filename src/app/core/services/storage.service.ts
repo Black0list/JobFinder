@@ -7,8 +7,7 @@ export class StorageService {
   private KEY = 'auth_user';
 
   saveUser(user: User) {
-    const { password, ...safeUser } = user;
-    localStorage.setItem(this.KEY, JSON.stringify(safeUser));
+    localStorage.setItem(this.KEY, JSON.stringify(user));
   }
 
   getUser(): User | null {

@@ -1,0 +1,21 @@
+
+<div class="card h-100 shadow-sm">
+    <div class="card-body d-flex flex-column">
+      <h5 class="card-title">{{ job.title }}</h5>
+      <h6 class="card-subtitle mb-2 text-muted">{{ job.company.display_name }}</h6>
+      <p class="mb-1"><strong>Location:</strong> {{ job.location.display_name }}</p>
+      <p class="mb-1">
+        <strong>Salary:</strong> ${{ job.salary_min }} - ${{ job.salary_max }}
+      </p>
+      <p class="mb-1"><strong>Contract:</strong> {{ job.contract_time }}</p>
+      <p class="mb-2"><strong>Category:</strong> {{ job.category.label }}</p>
+      <p class="card-text text-truncate">{{ job.description }}</p>
+      <div class="mt-auto d-flex justify-content-between">
+        <a href="{{ job.redirect_url }}" class="btn btn-primary btn-sm">Voir</a>
+        <button class="btn btn-outline-danger btn-sm">Favory</button>
+        <button class="btn btn-outline-secondary btn-sm">Apply</button>
+      </div>
+    </div>
+  </div>
+
+

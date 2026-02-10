@@ -1,5 +1,4 @@
-import { Component, OnDestroy } from '@angular/core';
-import { Subscription } from 'rxjs';
+import { Component } from '@angular/core';
 import { ToastMessage, ToastService } from '../../core/services/toast.service';
 
 @Component({
@@ -7,7 +6,7 @@ import { ToastMessage, ToastService } from '../../core/services/toast.service';
   standalone: true,
   template: `
     <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index:1200">
-      @for (toast of toasts; track toast) {
+      @for (toast of toastService.toasts(); track toast.id) {
         <div
           class="toast show align-items-center text-bg-{{ toast.type }} mb-2 border-0 shadow fade-toast"
         >
@@ -20,7 +19,7 @@ import { ToastMessage, ToastService } from '../../core/services/toast.service';
               type="button"
               class="btn-close btn-close-white me-2 m-auto"
               aria-label="Close"
-              (click)="removeToast(toast)"
+              (click)="removeToast(toast.id)"
             ></button>
           </div>
 
@@ -55,25 +54,10 @@ import { ToastMessage, ToastService } from '../../core/services/toast.service';
     }
   `]
 })
-export class ToastContainerComponent implements OnDestroy {
-  toasts: ToastMessage[] = [];
-  private sub!: Subscription;
+export class ToastContainerComponent {
+  constructor(public toastService: ToastService) { }
 
-  constructor(private toastService: ToastService) {
-    this.sub = this.toastService.toast$.subscribe(toast => {
-      this.toasts.push(toast);
-
-      setTimeout(() => {
-        this.removeToast(toast);
-      }, 4000);
-    });
-  }
-
-  removeToast(toast: ToastMessage) {
-    this.toasts = this.toasts.filter(t => t !== toast);
-  }
-
-  ngOnDestroy() {
-    this.sub.unsubscribe();
+  removeToast(id: number) {
+    this.toastService.remove(id);
   }
 }
