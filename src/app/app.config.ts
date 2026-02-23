@@ -7,6 +7,7 @@ import { provideEffects } from '@ngrx/effects';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
 import {AUTH_ROUTES} from './features/auth/auth.routes';
 import {provideHttpClient} from '@angular/common/http';
+import {FavoritesEffects, favoritesReducer} from './store/favorites';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -14,8 +15,8 @@ export const appConfig: ApplicationConfig = {
     provideZonelessChangeDetection(),
     provideRouter(routes),
     provideHttpClient(),
-    provideStore(),
-    provideEffects(),
+    provideStore({ favorites: favoritesReducer }),
+    provideEffects([FavoritesEffects]),
     provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() })
 ]
 };

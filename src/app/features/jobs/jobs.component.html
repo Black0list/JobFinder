@@ -8,11 +8,70 @@
     </div>
   </form>
 
-  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-    @for (job of filteredJobs(); track job){
-    <div class="col">
-      <app-job-item [job]="job"></app-job-item>
+  @if (loading()) {
+    <div class="text-center py-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
     </div>
+  } @else {
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      @for (job of filteredJobs(); track job){
+        <div class="col">
+          <app-job-item [job]="job"></app-job-item>
+        </div>
+      }
+    </div>
+
+    <!-- Pagination -->
+    @if (totalPages() > 1) {
+      <nav class="mt-4" aria-label="Jobs pagination">
+        <ul class="pagination justify-content-center">
+          <li class="page-item" [class.disabled]="currentPage() === 1">
+            <button class="page-link" (click)="prevPage()" [disabled]="currentPage() === 1">
+              Previous
+            </button>
+          </li>
+          
+          @if (getPageNumbers()[0] > 1) {
+            <li class="page-item">
+              <button class="page-link" (click)="goToPage(1)">1</button>
+            </li>
+            @if (getPageNumbers()[0] > 2) {
+              <li class="page-item disabled">
+                <span class="page-link">...</span>
+              </li>
+            }
+          }
+          
+          @for (page of getPageNumbers(); track page) {
+            <li class="page-item" [class.active]="page === currentPage()">
+              <button class="page-link" (click)="goToPage(page)">{{ page }}</button>
+            </li>
+          }
+          
+          @if (getPageNumbers()[getPageNumbers().length - 1] < totalPages()) {
+            @if (getPageNumbers()[getPageNumbers().length - 1] < totalPages() - 1) {
+              <li class="page-item disabled">
+                <span class="page-link">...</span>
+              </li>
+            }
+            <li class="page-item">
+              <button class="page-link" (click)="goToPage(totalPages())">{{ totalPages() }}</button>
+            </li>
+          }
+          
+          <li class="page-item" [class.disabled]="currentPage() === totalPages()">
+            <button class="page-link" (click)="nextPage()" [disabled]="currentPage() === totalPages()">
+              Next
+            </button>
+          </li>
+        </ul>
+      </nav>
+      
+      <p class="text-center text-muted">
+        Page {{ currentPage() }} of {{ totalPages() }} ({{ totalResults() }} total jobs)
+      </p>
     }
-  </div>
+  }
 </div>

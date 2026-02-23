@@ -11,11 +11,13 @@
       <p class="mb-2"><strong>Category:</strong> {{ job.category.label }}</p>
       <p class="card-text text-truncate">{{ job.description }}</p>
       <div class="mt-auto d-flex justify-content-between">
-        <a href="{{ job.redirect_url }}" class="btn btn-primary btn-sm">Voir</a>
-        <button class="btn btn-outline-danger btn-sm">Favory</button>
-        <button class="btn btn-outline-secondary btn-sm">Apply</button>
+        <a href="{{ job.redirect_url }}" class="btn btn-primary btn-sm">See More</a>
+        <button type="button" class="btn btn-outline-danger btn-sm" [class.btn-danger]="isFavorite$" [class.text-white]="isFavorite$"  (click)="toggleFavorite()">
+          like
+        </button>
+        <button class="btn btn-outline-secondary btn-sm" (click)="ApplyToJob()">Apply</button>
       </div>
     </div>
-  </div>
+</div>
 
 

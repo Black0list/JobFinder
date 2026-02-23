@@ -20,6 +20,13 @@ export class JobsComponent implements OnInit {
   jobs = signal<Job[]>([]);
   filteredJobs = signal<Job[]>([]);
   filterForm!: FormGroup;
+  
+  // Pagination
+  currentPage = signal(1);
+  totalResults = signal(0);
+  resultsPerPage = 10;
+  totalPages = signal(0);
+  loading = signal(false);
 
   constructor(private jobsService: JobsService, private toast: ToastService, private fb: FormBuilder) { }
 
@@ -40,17 +47,61 @@ export class JobsComponent implements OnInit {
   }
 
   loadJobs(page: number): void {
+    this.loading.set(true);
+    this.currentPage.set(page);
+    
     this.jobsService.getJobs(page).subscribe({
       next: (value: any) => {
         this.jobs.set(value.results);
+        this.totalResults.set(value.count || 0);
+        this.totalPages.set(Math.ceil((value.count || 0) / this.resultsPerPage));
         this.filteredJobs.set(this.applyFilters(this.filterForm.value));
+        this.loading.set(false);
       },
       error: () => {
         this.toast.showError("Error fetching jobs");
         this.jobs.set([]);
         this.filteredJobs.set([]);
+        this.loading.set(false);
       }
     });
+  }
+
+  goToPage(page: number): void {
+    if (page >= 1 && page <= this.totalPages() && page !== this.currentPage()) {
+      this.loadJobs(page);
+    }
+  }
+
+  nextPage(): void {
+    if (this.currentPage() < this.totalPages()) {
+      this.loadJobs(this.currentPage() + 1);
+    }
+  }
+
+  prevPage(): void {
+    if (this.currentPage() > 1) {
+      this.loadJobs(this.currentPage() - 1);
+    }
+  }
+
+  getPageNumbers(): number[] {
+    const total = this.totalPages();
+    const current = this.currentPage();
+    const pages: number[] = [];
+    
+    let start = Math.max(1, current - 2);
+    let end = Math.min(total, start + 4);
+    
+    if (end - start < 4) {
+      start = Math.max(1, end - 4);
+    }
+    
+    for (let i = start; i <= end; i++) {
+      pages.push(i);
+    }
+    
+    return pages;
   }
 
   private applyFilters(filters: any): Job[] {

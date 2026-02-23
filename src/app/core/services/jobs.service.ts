@@ -11,4 +11,6 @@ export class JobsService{
   getJobs(page : number){
     return this.http.get(this.API.replace("{{page}}", String(page)));
   }
+
+
 }

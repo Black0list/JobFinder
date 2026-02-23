@@ -3,7 +3,7 @@
     {
       "firstName": "Sacha",
       "lastName": "Col",
-      "email": "fefyfidyx@mailinator.co",
+      "email": "fefyfidyx@mailinator.c",
       "password": "123123",
       "id": "1871"
     },
@@ -48,11 +48,18 @@
       "lastName": "Neal",
       "email": "vucyj@mailinator.com",
       "password": "Pa$$w0rd!"
+    },
+    {
+      "id": "8ba9",
+      "firstName": "Savannah",
+      "lastName": "Lynn",
+      "email": "vepifez@mailinator.com",
+      "password": "123123"
     }
   ],
   "favoritesOffers": [
     {
-      "id": 1,
+      "id": "1",
       "userId": 1,
       "offerId": "job_001_adzuna",
       "title": "Senior Angular Developer",
@@ -65,5 +72,30 @@
       "dateAdded": "2026-02-08T10:30:00Z"
     }
   ],
-  "applications": []
+  "applications": [
+    {
+      "id": "8541",
+      "userId": 1871,
+      "offerId": "5597029084",
+      "title": "Clinical Nurse Coordinator Emergency Room",
+      "company": "Wesley Medical Center",
+      "location": "Wichita, Sedgwick County",
+      "url": "https://www.adzuna.com/land/ad/5597029084?se=7E4XcCYQ8RGCOqer9fzSag&utm_medium=api&utm_source=1b07344a&v=DBE6B90C09716B54FF9A75159288D0D36E2569CC",
+      "status": "accepted",
+      "note": "",
+      "dateAdded": "2026-02-22T19:41:11.257Z"
+    },
+    {
+      "id": "1a62",
+      "userId": "8ba9",
+      "offerId": "5608435130",
+      "title": "Physical Therapist, Senior",
+      "company": "Encompass Health Rehabilitation Hospital of Princeton",
+      "location": "Mabscott, Raleigh County",
+      "url": "https://www.adzuna.com/land/ad/5608435130?se=5hVhVDIQ8RG2fqdz0Oa1IA&utm_medium=api&utm_source=1b07344a&v=C153DA6CFABE8BEE594E4F63B1845DAC2CC0D78C",
+      "status": "pending",
+      "note": "",
+      "dateAdded": "2026-02-22T21:06:18.852Z"
+    }
+  ]
 }

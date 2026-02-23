@@ -54,7 +54,7 @@ export class AuthService {
   }
 
   updateUser(user: User) {
-    this.storage.saveUser(user); // make sure storage is in sync
-    this.userSubject.next(user); // emit new user to all subscribers
+    this.storage.saveUser(user);
+    this.userSubject.next(user);
   }
 }

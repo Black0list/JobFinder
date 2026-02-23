@@ -1,0 +1,12 @@
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+  @for (job of favorites(); track job.id){
+    <div class="col">
+      <app-favorite-item [job]="job" (delete)="removeFavorite($event)"></app-favorite-item>
+    </div>
+  }
+  @empty {
+    <div class="col-12 text-center py-5">
+      <p class="text-muted">No favorites yet. Start adding jobs to your favorites!</p>
+    </div>
+  }
+</div>

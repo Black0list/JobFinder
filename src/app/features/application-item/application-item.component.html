@@ -1,1 +1,30 @@
-<p>application-item works!</p>
+
+<div class="card h-100 shadow-sm">
+  <div class="card-body d-flex flex-column">
+    <h5 class="card-title">{{ app.title }}</h5>
+    <h6 class="card-subtitle mb-2 text-muted">{{ app.company }}</h6>
+    <p class="mb-1"><strong>Location:</strong> {{ app.location }}</p>
+    <p class="mb-1"><strong>Note:</strong> {{ app.note }}</p>
+    <div class="mb-2">
+      <strong>Status:</strong>
+      <select
+        class="form-select form-select-sm d-inline-block w-auto ms-2"
+        [ngModel]="app.status"
+        (ngModelChange)="onStatusChange($event)"
+        [class.text-warning]="app.status === 'pending'"
+        [class.text-success]="app.status === 'accepted'"
+        [class.text-danger]="app.status === 'rejected'">
+        @for (status of statuses; track status) {
+          <option [value]="status">{{ status | titlecase }}</option>
+        }
+      </select>
+    </div>
+    <p class="card-text text-truncate">{{ app.dateAdded }}</p>
+    <div class="mt-auto d-flex justify-content-between">
+      <a href="{{ app.url }}" class="btn btn-primary btn-sm">See More</a>
+      <button class="btn btn-outline-danger btn-sm" (click)="onDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+
+
